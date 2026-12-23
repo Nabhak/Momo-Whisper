@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!--
+  MOMO WHISPER — Privacy page. Same shell (nav, cards, footer, inline CSS) as story.html, no closing CTA.
+  Every claim here must match the app's code. When the app starts talking to a new host, or keeps a new file,
+  update this page, the date below, the FAQ in index.html (visible text + JSON-LD) and llms.txt / llms-full.txt.
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy — Momo Whisper</title>
+<meta name="description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and how to turn each part off.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://nabhak.github.io/Momo-Whisper/privacy.html">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly summary">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nabhak.github.io/Momo-Whisper/privacy.html">
+<meta property="og:site_name" content="Momo Whisper">
+<meta property="og:title" content="Privacy — Momo Whisper">
+<meta property="og:description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and how to turn each part off.">
+<meta property="og:image" content="https://nabhak.github.io/Momo-Whisper/og.png?v=5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy — Momo Whisper">
+<meta name="twitter:description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and how to turn each part off.">
+<meta name="twitter:image" content="https://nabhak.github.io/Momo-Whisper/og.png?v=5">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #121212;
+  --body: #474645;
+  --body-70: rgba(71, 70, 69, .7);
+  --muted: #848281;
+  --accent: #0072e8;
+  --accent-dark: #005fc2;
+  --accent-soft: rgba(0, 114, 232, .08);
+  --accent-sel: rgba(0, 114, 232, .18);
+  --pill: #f2f4f7;
+  --pill-hover: #e8ebf0;
+  --tint: #f7f9fb;
+  --hairline: rgba(18, 18, 18, .08);
+  /* nav — Craft-style floating pill (values measured on craft.do, adapted to Momo ink) */
+  --nav-top-rest: 32px;         /* Craft: top 32px at rest (24px on mobile) */
+  --nav-top-min: 16px;          /* Craft: settles at 16px once scrolled */
+  --nav-h: 52px;                /* Craft: h-[52px] */
+  --nav-radius: 26px;           /* Craft: 26px (stays a rounded rect when the mobile menu expands) */
+  --nav-max-w: 920px;           /* Craft: max 920 ≥1024, 850 ≥768, calc(100% − 48px) below */
+  --nav-glass-top: rgba(255, 255, 255, .55);    /* Craft: linear-gradient(rgba(255,255,255,.4) 10%, rgba(255,255,255,.8)) */
+  --nav-glass-bottom: rgba(255, 255, 255, .86);
+  --nav-blur: 10px;             /* Craft: blur(4px) on a busy hero; Momo's hero is white, so a touch more */
+  --nav-border: rgba(18, 18, 18, .10);          /* Craft: 1px gradient hairline (white .64) — inverted to ink for a light page */
+  --nav-highlight: rgba(255, 255, 255, .8);     /* inner top highlight, the glass "lip" */
+  --nav-shadow: 0 12px 12px 2px rgba(0, 0, 0, .07), 0 2px 4px -1px rgba(0, 0, 0, .06);   /* Craft: 0 12px 12px 2px #0000001a, 0 2px 4px -1px #0000000f */
+  --nav-dim: rgba(18, 18, 18, .38);             /* Craft: siblings fade to rgba(3,3,2,.35) on hover */
+  --nav-ring: rgba(18, 18, 18, .16);            /* hover outline pill (Craft's rounded-full ring) */
+  --nav-ring-fill: rgba(255, 255, 255, .55);
+  --nav-row: rgba(242, 244, 247, .92);          /* mobile menu rows (Craft: translucent white cards, r16, h46) — Momo --pill so they read on a white page */
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);     /* Craft/Tailwind default ease, 200ms */
+  --display: "Space Grotesk", -apple-system, "system-ui", "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: "Inter", -apple-system, "system-ui", "Segoe UI", Helvetica, Arial, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fam: cubic-bezier(0.19, 1, 0.22, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { background: #fff; }
+body { font-family: var(--sans); font-size: 16px; color: var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent-sel); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.container { max-width: 1072px; margin: 0 auto; padding: 0 24px; }
+
+.h-section { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.6vw, 44px); letter-spacing: -0.03em; line-height: 1.09; color: var(--ink); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 32px; font-family: var(--sans); font-size: 17px; font-weight: 500; letter-spacing: -0.22px; white-space: nowrap; cursor: pointer; border: 0; transition: background-color 100ms ease, transform 160ms var(--ease-out); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-secondary { background: var(--pill); color: var(--ink); }
+.btn-secondary:hover { background: var(--pill-hover); }
+.btn-sm { height: 32px; padding: 0 14px; font-size: 15px; letter-spacing: -0.09px; }
+
+/* ---------- nav (Craft-style floating glass pill: inset from the edges, blurred, hairline + soft shadow) ---------- */
+.nav {
+  position: fixed;
+  top: var(--nav-top-rest);      /* JS tracks scroll: max(--nav-top-min, rest − scrollY) */
+  left: 0; right: 0;
+  z-index: 100;
+  width: calc(100% - 48px);
+  max-width: var(--nav-max-w);
+  margin-inline: auto;
+  border-radius: var(--nav-radius);
+  background: linear-gradient(var(--nav-glass-top) 10%, var(--nav-glass-bottom));
+  -webkit-backdrop-filter: saturate(160%) blur(var(--nav-blur));
+  backdrop-filter: saturate(160%) blur(var(--nav-blur));
+  box-shadow: inset 0 0 0 1px var(--nav-border), inset 0 1px 0 var(--nav-highlight), var(--nav-shadow);
+  font-family: var(--sans);
+}
+.nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;   /* brand | links (true-centered) | actions */
+  align-items: center;
+  height: var(--nav-h);
+  padding: 8px 8px 8px 16px;             /* Craft: py-2 pr-2 pl-4 */
+}
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  white-space: nowrap;
+  font-family: var(--display);
+  color: var(--ink);
+}
+/* wordmark: heavier + tighter so it reads as a logotype, not body text */
+.brand-name {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.nav-brand img { width: 28px; height: 28px; border-radius: 7px; transition: transform 260ms var(--ease-fam); }
+.beta-pill {
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 7px;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-brand:hover img { transform: rotate(-6deg) scale(1.06); }
+}
+.nav-drawer { display: contents; }       /* desktop: links sit in the centre column; mobile: becomes the expanding drawer */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;                /* Craft: tracking -0.02em, 16px/400 */
+  color: var(--ink);
+}
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  color: inherit;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: color 200ms var(--ease-std), box-shadow 200ms var(--ease-std), background-color 200ms var(--ease-std);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-links:hover a:not(:hover):not(.nav-cta-menu) { color: var(--nav-dim); }   /* Craft: the others fade, the hovered one stays ink */
+  .nav-links a:hover { box-shadow: inset 0 0 0 1px var(--nav-ring); background: var(--nav-ring-fill); }   /* outline pill */
+}
+.nav-links a:focus-visible, .nav-home:focus-visible, .nav-cta:focus-visible, .nav-burger:focus-visible { outline: 0; box-shadow: 0 0 0 2px var(--nav-glass-bottom), 0 0 0 4px var(--accent); }
+.nav-links .home-link, .nav-links .nav-cta-menu, .nav-links .nav-note { display: none; }   /* mobile-menu-only rows */
+.nav-actions { display: flex; align-items: center; justify-self: end; gap: 8px; }
+/* actions: the site's own .btn-secondary (How to install / Home) and .btn-primary (Download) pills, sized to Craft's 36px CTA */
+.nav-home, .nav-cta { height: 36px; padding: 0 14px; font-size: 15px; letter-spacing: -0.09px; }
+/* hamburger (mobile only): two bars → X */
+.nav-burger { display: none; position: relative; width: 36px; height: 36px; padding: 0; background: transparent; border: 0; border-radius: 18px; cursor: pointer; }
+.nav-burger span { position: absolute; left: 9px; width: 18px; height: 1.5px; border-radius: 2px; background: var(--ink); transition: transform 240ms var(--ease-std); }
+.nav-burger span:nth-child(1) { top: 14px; }
+.nav-burger span:nth-child(2) { top: 21px; }
+.nav.open .nav-burger span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+.nav.open .nav-burger span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+
+@media (max-width: 1023px) { .nav { --nav-max-w: 850px; } }   /* Craft: md → max 850 */
+@media (max-width: 919px) {
+  /* mobile: the pill stays a pill; the menu expands INSIDE it (Craft) */
+  .nav { --nav-top-rest: 24px; overflow: hidden; }
+  .nav-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: var(--nav-h) minmax(0, 1fr);
+    height: auto;
+    max-height: calc(100dvh - 40px);
+    padding: 0 8px 0 16px;
+  }
+  .nav-brand { grid-area: 1 / 1; gap: 6px; min-width: 0; }
+  .beta-pill { font-size: 9px; padding: 2.5px 6px; }
+  .brand-name { font-size: 17px; }
+  .nav-actions { grid-area: 1 / 2; gap: 4px; }
+  .nav-home { display: none; }             /* moves into the menu as a row */
+  .nav-cta { height: 34px; padding: 0 12px; font-size: 13px; }   /* Craft mobile: compact CTA stays in the bar, 13px */
+  .nav-burger { display: inline-flex; }
+  .nav-drawer {
+    grid-area: 2 / 1 / 3 / 3;
+    display: grid;
+    grid-template-rows: 0fr;
+    margin: 0 -8px 0 -16px;
+    min-height: 0;
+    transition: grid-template-rows 320ms var(--ease-std);
+  }
+  .nav.open .nav-drawer { grid-template-rows: 1fr; }
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 8px;
+    opacity: 0;
+    transition: opacity 200ms var(--ease-std), padding 320ms var(--ease-std);
+  }
+  .nav.open .nav-links { opacity: 1; padding: 4px 8px 8px; transition-delay: 60ms, 0ms; }
+  .nav-links a {
+    display: flex;
+    justify-content: space-between;
+    height: 46px;                          /* Craft: 46px rows, r16, translucent white, chevron right */
+    padding: 0 16px;
+    border-radius: 16px;
+    background: var(--nav-row);
+    font-size: 16px;
+    box-shadow: none;
+  }
+  .nav-links a::after { content: ""; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); opacity: .55; }
+  .nav-links .home-link { display: flex; }
+  .nav-links .nav-cta-menu { display: flex; justify-content: center; margin-top: 4px; background: var(--accent); color: #fff; }   /* Craft: full-width Download at the bottom — Momo primary blue */
+  .nav-links .nav-cta-menu::after { display: none; }
+  .nav-links .nav-cta-menu:hover { background: var(--accent-dark); box-shadow: none; }
+  .nav-note { display: block; text-align: center; margin: -2px 0 0; font-size: 11px; letter-spacing: -0.05px; color: var(--muted); }
+  body.nav-open { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer, .nav-links, .nav-links a, .nav-home, .nav-cta, .nav-burger span { transition: none; }
+}
+
+/* page header */
+.install-hero { padding: 168px 0 64px; text-align: center; }
+.install-hero .eyebrow { font-size: 16px; font-weight: 600; letter-spacing: -0.13px; color: var(--accent); margin-bottom: 12px; }
+.install-hero .h-section { font-size: clamp(34px, 5.4vw, 52px); letter-spacing: -0.03em; max-width: 720px; margin: 0 auto 16px; }
+.install-hero .intro { max-width: 540px; margin: 0 auto; font-size: 17px; line-height: 26px; letter-spacing: -0.22px; color: var(--body-70); }
+
+/* stepper */
+.install { padding: 48px 0 40px; }
+.step-list { max-width: 760px; margin: 0 auto; display: grid; gap: 14px; }
+.istep { position: relative; background: var(--tint); border-radius: 20px; padding: 26px 30px 28px 82px; transition: transform 220ms var(--ease-fam); }
+.istep-plain { padding-left: 30px; }   /* story blocks: no number badge, so no left gutter */
+@media (hover: hover) and (pointer: fine) { .istep:hover { transform: translateY(-3px); } }
+.istep h2 { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 8px; }
+.istep p { font-size: 15px; line-height: 23px; letter-spacing: -0.13px; color: var(--body-70); }
+.istep p + p, .istep ul + p { margin-top: 10px; }
+.istep ul { margin: 10px 0 0; padding-left: 20px; }
+.istep li { font-size: 15px; line-height: 23px; letter-spacing: -0.13px; color: var(--body-70); }
+.istep li + li { margin-top: 8px; }
+.istep code { font-size: 13.5px; color: var(--ink); overflow-wrap: anywhere; }
+.istep strong { color: var(--ink); font-weight: 600; }
+.istep a { color: var(--accent); font-weight: 500; }
+.istep a:hover { text-decoration: underline; }
+
+.reassure { display: flex; align-items: center; gap: 10px; margin-top: 16px; background: var(--accent-soft); border-radius: 12px; padding: 12px 15px; font-size: 13.5px; line-height: 20px; color: var(--accent-dark); }
+.reassure svg { flex: none; }
+
+/* ---------- footer ---------- */
+footer { padding: 0 0 56px; margin-top: 40px; }
+footer > .container { padding-top: 72px; }
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.footer-brand { display: flex; flex-direction: column; gap: 14px; max-width: 320px; }
+.footer-brand .nav-brand { gap: 10px; }
+.footer-brand .brand-name { font-size: 17px; }
+.footer-tagline { margin: 0; font-size: 14px; line-height: 22px; letter-spacing: -0.09px; color: var(--muted); }
+.footer-cols { display: flex; gap: 72px; flex-wrap: wrap; }
+.footer-col { display: flex; flex-direction: column; gap: 12px; min-width: 120px; }
+.footer-col h4 {
+  margin: 0 0 2px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+  font-weight: 500;
+  color: var(--body);
+  transition: color 140ms ease;
+  overflow-wrap: anywhere;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-col a svg { flex: none; color: var(--muted); transition: color 140ms ease; }
+.footer-col a:hover svg { color: var(--accent); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: -0.06px;
+  color: var(--muted);
+}
+.footer-bottom p { margin: 0; }
+.footer-bottom a { color: var(--body); font-weight: 500; transition: color 140ms ease; }
+.footer-bottom a:hover { color: var(--accent); }
+
+/* reveal */
+html.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+html.js .rv.in { opacity: 1; transform: none; }
+.rv-d1 { transition-delay: 80ms; }
+.rv-d2 { transition-delay: 160ms; }
+.rv-d3 { transition-delay: 240ms; }
+
+/* responsive */
+@media (max-width: 640px) {
+  .install-hero { padding: 128px 0 44px; }
+  footer { padding: 56px 0 48px; }
+  .footer-top { flex-direction: column; gap: 36px; }
+  .footer-cols { gap: 32px 48px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 40px; }
+  .cta { padding: 84px 0 96px; }
+  .cta-showcase { margin-bottom: 36px; }
+  .flow-stage { height: 200px; }
+  .flow-text { font-size: 17px; }
+  .flow-icon { gap: 14px; }
+  .flow-chip { font-size: 12px; padding: 5px 12px; top: calc(50% - 118px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  .btn, .istep, .nav-brand img { transition: none; }
+  .flow-chip, .eq i { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!--NAV:START-->
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img src="logo.png" alt="Momo Whisper" width="28" height="28">
+      <span class="brand-name">Momo Whisper</span>
+      <span class="beta-pill" title="Public beta — free version, still improving">Beta</span>
+    </a>
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-links" id="navLinks">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="story.html">Story</a>
+      <a href="feedback.html">Feedback</a>
+        <a class="home-link" href="install.html">How to install</a>
+        <a class="btn btn-primary nav-cta-menu" href="https://github.com/Nabhak/Momo-Whisper/releases/latest/download/Momo-Whisper.zip" target="_blank" rel="noopener" title="For Mac · macOS 13+">Download</a>
+        <p class="nav-note">For Mac · macOS 13+</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-secondary nav-home" href="install.html">How to install</a>
+      <a class="btn btn-primary nav-cta" href="https://github.com/Nabhak/Momo-Whisper/releases/latest/download/Momo-Whisper.zip" target="_blank" rel="noopener" title="For Mac · macOS 13+">Download</a>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<!--NAV:END-->
+
+<span id="top" aria-hidden="true"></span>
+
+<main>
+  <header class="install-hero">
+    <div class="container">
+      <p class="eyebrow rv">Privacy</p>
+      <h1 class="h-section rv">What Momo keeps,<br>and what it sends.</h1>
+      <p class="intro rv rv-d1">Where your voice and text go when you use Momo Whisper, and how to turn each part off. Last updated 23 December 2026.</p>
+    </div>
+  </header>
+
+  <section class="install">
+    <div class="container">
+      <div class="step-list">
+
+        <div class="istep istep-plain rv">
+          <h2>The short version</h2>
+          <ul>
+          <li>Momo has no account and no server of its own. I never receive what you say, type or translate, unless you write it in feedback.</li>
+          <li>Without an AI key, your speech and text are processed on your Mac.</li>
+          <li>With an AI key, what is needed for the job goes from your Mac straight to the AI service you chose. If you have a Groq key, Momo also sends Groq some of your recent History now and then, to learn how you speak. You can turn that off (see “Momo’s notes” below).</li>
+          <li>Nothing is sold, and there are no ads.</li>
+          </ul>
+        </div>
+
+        <div class="istep istep-plain rv">
+          <h2>What goes to your AI service</h2>
+          <p>This happens only when Momo has a key: one you add, or one already set in your Mac’s Terminal settings (for example <code>GROQ_API_KEY</code>). It is usually <strong>Groq</strong>. Speech and text can use different services, and a backup service if you set one up: ElevenLabs, OpenAI, Anthropic, Google Gemini, DeepSeek, Z.ai, OpenRouter, or an address you enter yourself. Momo’s notes, the misheard-word check for the Thai speech engine, and AI-written cat lines always use Groq, if Momo has a Groq key.</p>
+          <ul>
+          <li><strong>Your recording</strong>, when Cloud transcription is on and Momo has a key for speech. In longer dictations (from about 7 seconds with ElevenLabs, 12 with Groq), parts can be uploaded while you speak, even if the engine on your Mac then reads the clip. With Cloud transcription off, or no speech key, the audio stays on your Mac.</li>
+          <li><strong>Your text</strong>, when AI cleans it up, checks a misheard word, changes its tone or translates it. That includes text you highlight and ask Momo to translate.</li>
+          <li><strong>A few hints</strong> with that text, so names and terms come out right: matching words from your dictionary, words Momo has learned from you, a short profile of you from Momo’s notes, and up to three short lines you dictated in the same app in the last three minutes. Translations can also include up to eight past translations you edited or liked, as style examples.</li>
+          <li><strong>Momo’s notes (on by default).</strong> If Momo has a Groq key, about every 20 dictations (sooner if you edit lines) it sends Groq your last 40 History entries from any app, up to 30 of your corrections, matching dictionary words and its current notes about you. Groq sends back a short profile (such as your field, languages, tone and common names) and words Momo is likely to mishear. Momo saves these on your Mac. Turn it off in Settings → “Momo’s notes”.</li>
+          <li><strong>A little on-screen text</strong> near your cursor, only if you turn on “Use on-screen text as context” or “Read apps that hide their text”. Both are off by default. This can include text before your cursor in the box you are typing in, and the window title. It is used only while you dictate, and Momo does not store it. If Momo reads it from a screen image, the image stays on your Mac. Password fields, password managers and banking apps on Momo’s block list are skipped, and you can add more apps.</li>
+          <li><strong>Cat lines</strong>, only when you ask AI to write new ones: the style and any direction you type.</li>
+          </ul>
+          <p>What the service does with it is covered by its own privacy policy and your account with it. It may process your data outside your country.</p>
+        </div>
+
+        <div class="istep istep-plain rv">
+          <h2>Other connections Momo makes</h2>
+          <ul>
+          <li><strong>Weather lines (off by default).</strong> If you turn on “Mention the weather”, Momo asks <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener">ipapi.co</a> for your approximate city from your internet (IP) address, then sends those coordinates to <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a> to get the weather. Momo does not save the location.</li>
+          <li><strong>Anonymous count (on by default).</strong> When the app opens or updates, it sends that fact and the app version to <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>. No speech, text or name. Turn it off in Settings → Privacy → “Share anonymous usage”.</li>
+          <li><strong>Updates.</strong> Momo checks GitHub for a new version each time it opens, and once a day while it stays open, and downloads updates from there. You can turn the automatic check off in Settings.</li>
+          <li><strong>Speech and translation models.</strong> These download from GitHub and Hugging Face when you ask. If you already use the local translator, its new version downloads by itself.</li>
+          <li><strong>Groq sign-in.</strong> If you get a key inside Momo, a window opens Groq’s own website, and any sign-in service you pick there.</li>
+          <li><strong>Feedback.</strong> Opening the feedback window loads a form from this website, with fonts from Google. When you press Send, your topic and message, your email if you add one, the name of the AI app if it was sent from one, the app version, macOS version and Mac language go through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a> to my email.</li>
+          </ul>
+          <p>Like any internet connection, each of these services can see your IP address. They may process data outside your country.</p>
+        </div>
+
+        <div class="istep istep-plain rv">
+          <h2>What stays on your Mac</h2>
+          <ul>
+          <li><strong>Your files:</strong> history, dictionary, learned words, Momo’s notes about you and AI keys are in a folder called <code>.whisperapp</code> in your home folder. Keys are plain files that only your Mac user account can open. They are not in the macOS Keychain.</li>
+          <li><strong>History:</strong> your latest 1,000 dictations and translations. You can delete one line or clear them all. “Clear all” first saves a copy in <code>~/.whisperapp/backup</code>. Delete that copy too if you want the text gone completely. “Clear all” does not remove Momo’s notes, learned words or dropped text.</li>
+          <li><strong>Dropped text:</strong> the last five results Momo threw away as likely mistakes, so a wrong drop can be checked.</li>
+          <li><strong>Recordings:</strong> deleted after they are turned into text.</li>
+          <li><strong>“Learn from my fixes”:</strong> after typing, Momo re-reads that one text box for up to three minutes to see if you corrected a word. It skips password fields. This feature does not send the rest of the text box. Your corrected version of what you dictated is saved in History, so it can be sent to your AI service through Momo’s notes or the hints above. You can turn this off in Settings → Privacy.</li>
+          </ul>
+          <p>To remove everything, quit Momo, then delete <code>~/.whisperapp</code> and <code>~/Library/Application Support/Momo Whisper</code>, and run <code>defaults delete com.nabhak.momowhisper</code> in Terminal to clear the settings. Also delete <code>~/Library/Caches/com.nabhak.momowhisper</code> and the items starting with <code>com.nabhak.momowhisper</code> in <code>~/Library/HTTPStorages</code>. This also deletes your dictionary and keys, and cannot be undone. If you connected Momo to an AI app, remove it there too.</p>
+        </div>
+
+        <div class="istep istep-plain rv">
+          <h2>If you connect an AI app (MCP)</h2>
+          <p>If you connect Claude, Cursor or another AI app to Momo, that app can read your Momo history and dictionary when it uses the connection. It may send them to its own AI company. Nothing is shared this way until you set it up, and you can remove the connection in that app at any time.</p>
+        </div>
+
+        <div class="istep istep-plain rv">
+          <h2>This website</h2>
+          <p>The website is hosted on GitHub Pages, loads its fonts from Google, and uses GoatCounter to count page views and clicks on Download and the coffee button. GoatCounter says it uses no cookies and does not store IP addresses.</p>
+        </div>
+
+        <div class="istep istep-plain rv">
+          <h2>Questions or requests</h2>
+          <p>Momo Whisper is made by Nabhak in Thailand. To ask about privacy, or to have feedback you sent deleted, write to <a href="mailto:momoplugin.help@gmail.com">momoplugin.help@gmail.com</a>. If this page changes, the date at the top changes too.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-brand" href="index.html">
+          <img src="logo.png" alt="Momo Whisper" width="28" height="28">
+          <span class="brand-name">Momo Whisper</span>
+        </a>
+        <p class="footer-tagline">Hold Fn to dictate, Fn+Shift to translate. A menu&#8209;bar app for your Mac.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="install.html">How to install</a>
+          <a href="story.html">Story</a>
+          <a href="https://github.com/Nabhak/Momo-Whisper/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Nabhak/Momo-Whisper" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="feedback.html">Send feedback</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="mailto:momoplugin.help@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>momoplugin.help@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <a href="https://github.com/Nabhak" target="_blank" rel="noopener">nabhak</a></p>
+      <p>Built on the open-source <a href="https://github.com/Gamezxz/WhisperApp" target="_blank" rel="noopener">WhisperApp</a> by Gamezxz (MIT)</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- floating nav: top inset tracks scroll (rest → 16px), rAF-throttled, passive ---------- */
+  var nav = document.getElementById('nav');
+  var burger = document.getElementById('navBurger');
+  var navLinks = document.getElementById('navLinks');
+  function closeNav() {
+    if (!nav || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    document.body.classList.remove('nav-open');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+  }
+  if (nav) {
+    var navRest = 32, navMin = 16, navTicking = false;
+    var readNavInsets = function () {
+      var cs = getComputedStyle(nav);
+      navRest = parseFloat(cs.getPropertyValue('--nav-top-rest')) || 32;
+      navMin = parseFloat(cs.getPropertyValue('--nav-top-min')) || 16;
+    };
+    var placeNav = function () {
+      navTicking = false;
+      nav.style.top = Math.max(navMin, navRest - window.scrollY) + 'px';
+    };
+    readNavInsets(); placeNav();
+    window.addEventListener('scroll', function () {
+      if (!navTicking) { navTicking = true; requestAnimationFrame(placeNav); }
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      readNavInsets(); placeNav();
+      if (window.innerWidth >= 920) closeNav();
+    }, { passive: true });
+  }
+
+  /* mobile hamburger — the pill itself expands to reveal the links */
+  if (nav && burger && navLinks) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      document.body.classList.toggle('nav-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+  }
+
+  /* scroll reveals */
+  var targets = document.querySelectorAll('.rv:not(.in)');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+<!-- GoatCounter — privacy-friendly analytics (page views + download/coffee clicks) -->
+<script data-goatcounter="https://nabhak.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  /* count Download + "buy a coffee" button clicks as GoatCounter events */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="releases/latest/download"], a[href*="buymeacoffee"]') : null;
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    var coffee = a.href.indexOf('buymeacoffee') > -1;
+    var page = (location.pathname.split('/').pop() || 'index').replace('.html', '') || 'index';
+    window.goatcounter.count({
+      path: (coffee ? 'coffee-' : 'download-') + page,
+      title: coffee ? 'Buy a coffee click' : 'Download click',
+      event: true
+    });
+  });
+</script>
+<script src="mac-gate.js" defer></script>
+</body>
+</html>
