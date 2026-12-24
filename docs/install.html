@@ -86,7 +86,7 @@
   {
    "@type": "HowToStep",
    "name": "Allow permissions",
-   "text": "Allow Microphone (to hear you) and Accessibility (to type into other apps). Speech Recognition is optional and keeps that audio on your Mac.",
+   "text": "Allow Microphone (to hear you) and Accessibility (to type into other apps). Speech Recognition powers on-device transcription; if Cloud transcription is on with a key, Momo also uploads the recording to that service.",
    "url": "https://nabhak.github.io/Momo-Whisper/install.html#install-app"
   },
   {
@@ -109,7 +109,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "Connect your AI to Momo Whisper (MCP)",
-  "description": "Let Claude Desktop, Claude Code, Cursor, Codex or Gemini CLI read your Momo Whisper dictation history and dictionary and add corrections you approve. Runs on your Mac only over stdio; the only thing it can send is feedback you approve.",
+  "description": "Let Claude Desktop, Claude Code, Cursor, Codex or Gemini CLI read your Momo Whisper dictation history and dictionary and add corrections. Momo tells your AI to get your OK first. Runs on your Mac only over stdio; the only thing it can send is feedback. What your AI reads goes to that AI's provider, like any chat.",
   "totalTime": "PT2M",
   "supply": [{ "@type": "HowToSupply", "name": "Momo Whisper installed in /Applications" }],
   "tool": [{ "@type": "HowToTool", "name": "An AI app that supports local (stdio) MCP servers" }],
@@ -117,7 +117,7 @@
     { "@type": "HowToStep", "name": "Install Momo Whisper", "text": "Download Momo Whisper, move it to Applications and open it once. The MCP server ships inside the app.", "url": "https://nabhak.github.io/Momo-Whisper/install.html#install-app" },
     { "@type": "HowToStep", "name": "Claude Desktop: one click", "text": "Download momo-whisper.mcpb from the latest release, double-click it and choose Install.", "url": "https://nabhak.github.io/Momo-Whisper/install.html#mcp-desktop" },
     { "@type": "HowToStep", "name": "Any other MCP app", "text": "Add a server named momo-whisper with the command /Applications/Momo Whisper.app/Contents/MacOS/momo-mcp and no arguments — for example claude mcp add -s user momo-whisper -- \"/Applications/Momo Whisper.app/Contents/MacOS/momo-mcp\" in Claude Code, or the mcpServers JSON in Cursor or Gemini CLI.", "url": "https://nabhak.github.io/Momo-Whisper/install.html#mcp-any" },
-    { "@type": "HowToStep", "name": "Ask your AI", "text": "Ask it to check your Momo history and fix the words Momo keeps mishearing. It shows the changes first; nothing is saved until you approve. Entries appear as Added by your AI in Settings → Dictionary.", "url": "https://nabhak.github.io/Momo-Whisper/install.html#mcp-ask" }
+    { "@type": "HowToStep", "name": "Ask your AI", "text": "Ask it to check your Momo history and fix the words Momo keeps mishearing. Momo tells it to show you the changes first and wait for your OK. Entries appear as Added by your AI in Settings → Dictionary.", "url": "https://nabhak.github.io/Momo-Whisper/install.html#mcp-ask" }
   ]
 }
 </script>
@@ -771,7 +771,7 @@ html.js .rv.in { opacity: 1; transform: none; }
           <ul class="perm-list">
             <li><a class="pk" href="x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone">Microphone</a>, so it can hear you when you dictate.</li>
             <li><a class="pk" href="x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility">Accessibility</a>, so it can type the finished text into whatever app you're in.</li>
-            <li><a class="pk" href="x-apple.systempreferences:com.apple.preference.security?Privacy_SpeechRecognition">Speech Recognition</a> <em>(required)</em>, on-device transcription that also powers Local mode before you add a key; that audio stays on your Mac.</li>
+            <li><a class="pk" href="x-apple.systempreferences:com.apple.preference.security?Privacy_SpeechRecognition">Speech Recognition</a> <em>(required)</em>, on-device transcription that also powers Local mode before you add a key; Apple's part runs on your Mac. If Cloud transcription is on with a key, Momo also uploads the recording to that service.</li>
           </ul>
           <p>You can review or change these anytime in <a href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">System Settings → Privacy &amp; Security</a>.</p>
         </div>
@@ -779,7 +779,7 @@ html.js .rv.in { opacity: 1; transform: none; }
         <div class="istep rv" id="step-5" tabindex="-1">
           <span class="istep-num">5</span>
           <h3>Add your free Groq key (optional)</h3>
-          <p>Momo uses <strong>Groq</strong> to turn your speech into text and to translate it. A <strong>Groq API key</strong> is optional (without one, Momo works in on-device Local mode), but it gives better accuracy and is needed for translation. It's like a free password that lets the app talk to Groq on your behalf.</p>
+          <p>Momo uses <strong>Groq</strong> to turn your speech into text and to translate it. A <strong>Groq API key</strong> is optional (without one, Momo works in on-device Local mode), but it gives better accuracy and is needed for cloud translation. It's like a free password that lets the app talk to Groq on your behalf.</p>
           <p>It's <strong>free</strong>: create one at <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a>, copy it, and paste it into Momo's <strong>Settings</strong>. Your key is stored locally on your Mac, and Groq's free tier is generous for everyday dictation.</p>
         </div>
 
@@ -797,7 +797,7 @@ html.js .rv.in { opacity: 1; transform: none; }
       <div class="mcp-head" data-toc-group="mcp">
         <p class="eyebrow rv">Optional · for MCP users</p>
         <h2 class="h-section rv">Connect your AI (MCP)</h2>
-        <p class="intro rv rv-d1">Works with Claude Desktop (one click) and any MCP app — Claude Code, Cursor, Codex, Gemini CLI. Point it at Momo and ask: <em>“Look at my last 50 dictations and fix the words Momo keeps mishearing.”</em> It reads your history, adds the fixes, and you approve.</p>
+        <p class="intro rv rv-d1">Works with Claude Desktop (one click) and any MCP app — Claude Code, Cursor, Codex, Gemini CLI. Point it at Momo and ask: <em>“Look at my last 50 dictations and fix the words Momo keeps mishearing.”</em> It reads your history and proposes fixes, and Momo tells it to wait for your OK before saving.</p>
       </div>
       <div class="step-list">
 
@@ -970,7 +970,7 @@ command = "/Applications/Momo Whisper.app/Contents/MacOS/momo-mcp"</pre>
                 <li><code>/mcp__momo-whisper__fix-my-words</code> — finds what Momo keeps mishearing and proposes fixes.</li>
                 <li><code>/mcp__momo-whisper__learn-my-names</code> — picks out names and terms you say often, adds them to the vocabulary.</li>
                 <li><code>/mcp__momo-whisper__review-dictionary</code> — checks your dictionary for duplicates or risky entries.</li>
-                <li><code>/mcp__momo-whisper__send-feedback</code> — drafts a note to us; it's sent only after you approve.</li>
+                <li><code>/mcp__momo-whisper__send-feedback</code> — drafts a note to us; your AI is told to get your OK before sending.</li>
               </ul>
             </div>
             <div class="method">
@@ -1010,7 +1010,7 @@ command = "/Applications/Momo Whisper.app/Contents/MacOS/momo-mcp"</pre>
           </div>
           <div class="reassure">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            Your AI always shows the changes first. Nothing is saved until you approve.
+            Momo tells your AI to show you the changes first and wait for your OK before saving.
           </div>
         </div>
 
@@ -1025,7 +1025,7 @@ command = "/Applications/Momo Whisper.app/Contents/MacOS/momo-mcp"</pre>
                 <li><strong>Read</strong> your dictation history and your dictionary.</li>
                 <li><strong>Add</strong> corrections and words to listen for. They show as <strong>“Added by your AI”</strong> in Settings → Dictionary, where you can remove any of them.</li>
                 <li><strong>Remove</strong> its own entries. Your own entries only go after you click <strong>Remove</strong> in the dialog Momo shows you.</li>
-                <li><strong>Send feedback</strong> to us — only after you approve it.</li>
+                <li><strong>Send feedback</strong> to us. It's told to get your OK first.</li>
               </ul>
             </div>
             <div class="method">
@@ -1033,13 +1033,13 @@ command = "/Applications/Momo Whisper.app/Contents/MacOS/momo-mcp"</pre>
               <ul>
                 <li>Change the app, your settings, prompts or keys.</li>
                 <li>Run commands or touch other files.</li>
-                <li>Reach the internet — except sending feedback you approve.</li>
+                <li>Reach the internet through Momo, except to send feedback.</li>
               </ul>
             </div>
           </div>
           <div class="reassure">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-            Runs on your Mac only. The only thing it can send is feedback you approve, straight to our inbox. What your AI reads goes to that AI's provider, like any chat.
+            Runs on your Mac only. The only thing it can send is feedback, through Momo to our inbox. What your AI reads goes to that AI's provider, like any chat.
           </div>
         </div>
 

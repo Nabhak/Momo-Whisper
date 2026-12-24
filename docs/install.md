@@ -31,12 +31,12 @@ On first launch, Momo walks you through them:
 
 - **Microphone** — so it can hear you when you dictate.
 - **Accessibility** — so it can type the finished text into whatever app you're in.
-- **Speech Recognition** (required) — on-device transcription that also powers Local mode before you add a key; that audio stays on your Mac.
+- **Speech Recognition** (required) — on-device transcription that also powers Local mode before you add a key; Apple's part runs on your Mac. If Cloud transcription is on with a key, Momo also uploads the recording to that service.
 
 You can change these anytime in System Settings → Privacy & Security.
 
 ### 5. Add a free Groq key (optional)
-Momo uses Groq to turn speech into text and to translate it. A free **Groq API key** is optional (without one Momo works in on-device Local mode), but it gives better accuracy and is needed for translation. To get one, create it at https://console.groq.com, copy it, and paste it into Momo (the setup guide or Settings). The key is stored locally on your Mac. Groq's free tier is generous for everyday dictation.
+Momo uses Groq to turn speech into text and to translate it. A free **Groq API key** is optional (without one Momo works in on-device Local mode), but it gives better accuracy and is needed for cloud translation. To get one, create it at https://console.groq.com, copy it, and paste it into Momo (the setup guide or Settings). The key is stored locally on your Mac. Groq's free tier is generous for everyday dictation.
 
 ### 6. Start talking
 - Hold **Fn** and speak to dictate.
@@ -47,7 +47,7 @@ The menu-bar icon shows a live waveform while it listens.
 
 ## Part 2 — Connect your AI (MCP, optional)
 
-Works with Claude Desktop (one click) and any app that supports local (stdio) MCP servers — Claude Code, Cursor, Codex, Gemini CLI, VS Code, Zed, Continue, Goose, Warp, Windsurf and more. Your AI reads your Momo dictation history, proposes fixes for words Momo keeps mishearing, and you approve. Momo must be installed first (Part 1) — the MCP server ships inside the app. The ChatGPT and Gemini web/desktop apps don't support local MCP servers yet.
+Works with Claude Desktop (one click) and any app that supports local (stdio) MCP servers — Claude Code, Cursor, Codex, Gemini CLI, VS Code, Zed, Continue, Goose, Warp, Windsurf and more. Your AI reads your Momo dictation history and proposes fixes for words Momo keeps mishearing. Momo tells it to wait for your OK before saving. Momo must be installed first (Part 1) — the MCP server ships inside the app. The ChatGPT and Gemini web/desktop apps don't support local MCP servers yet.
 
 ### Claude Desktop — one click
 Download https://github.com/Nabhak/Momo-Whisper/releases/latest/download/momo-whisper.mcpb, double-click it, then choose **Install**. No config file to edit.
@@ -110,7 +110,7 @@ In Claude Code, Momo adds four slash commands (type `/mcp` to see them):
 - `/mcp__momo-whisper__fix-my-words` — finds what Momo keeps mishearing and proposes fixes.
 - `/mcp__momo-whisper__learn-my-names` — picks out names and terms you say often and adds them to the vocabulary.
 - `/mcp__momo-whisper__review-dictionary` — checks your dictionary for duplicates or risky entries.
-- `/mcp__momo-whisper__send-feedback` — drafts a note to Momo's maker; sent only after you approve.
+- `/mcp__momo-whisper__send-feedback` — drafts a note to Momo's maker; your AI is told to get your OK before sending.
 
 In any other app, just ask, for example:
 
@@ -118,7 +118,7 @@ In any other app, just ask, for example:
 - "Find names and terms I say often in my Momo history and add them to Momo's vocabulary — ask me first."
 - "Review my Momo dictionary for duplicates or risky entries and suggest fixes — don't change anything until I approve."
 
-Your AI always shows the changes first. Nothing is saved until you approve.
+Momo tells your AI to show you the changes first and wait for your OK before saving.
 
 ### What your AI can and can't do
 Tools: `recent_dictations`, `get_dictionary`, `add_correction`, `add_vocabulary`, `remove_correction`, `send_feedback`.
@@ -127,12 +127,12 @@ It **can**:
 - Read your dictation history and your dictionary.
 - Add corrections and words to listen for. They show as "Added by your AI" in Settings → Dictionary, where you can remove any of them.
 - Remove its own entries. Your own entries are removed only after you click Remove in the dialog Momo shows you.
-- Send feedback to Momo's maker — only after you approve it.
+- Send feedback to Momo's maker. It's told to get your OK first.
 
 It **can't**:
 - Change the app, your settings, prompts or keys.
 - Run commands or touch other files.
-- Reach the internet — except sending feedback you approve.
+- Reach the internet through Momo, except to send feedback.
 
 It runs on your Mac only. What your AI reads goes to that AI's provider, like any chat.
 

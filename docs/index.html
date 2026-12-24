@@ -86,7 +86,7 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Dictation and translation",
   "operatingSystem": "macOS 13 or later",
-  "softwareRequirements": "macOS 13 or later; a free Groq API key (optional: without one, Momo runs in on-device Local mode; translation needs a key); Microphone and Accessibility permissions",
+  "softwareRequirements": "macOS 13 or later; a free Groq API key (optional: without one, Momo runs in on-device Local mode; cloud translation needs a key); Microphone and Accessibility permissions",
   "inLanguage": "en",
   "downloadUrl": "https://github.com/Nabhak/Momo-Whisper/releases/latest/download/Momo-Whisper.zip",
   "installUrl": "https://nabhak.github.io/Momo-Whisper/install.html",
@@ -109,7 +109,7 @@
     "Custom dictionary for names and jargon",
     "MCP server — let Claude, Cursor, Codex or Gemini CLI fix your dictionary",
     "Rebindable global hotkey, lives in the menu bar",
-    "Clipboard-safe auto-paste with live waveform overlay",
+    "Auto-paste that puts your copied text back, with live waveform overlay",
     "Pure Swift, no Electron; API key stored locally",
     "Powered by Groq: whisper-large-v3 for speech, gpt-oss-120b for translation"
   ],
@@ -175,7 +175,7 @@
       "name": "What permissions does it need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Microphone so it can hear you dictate, and Accessibility so it can type the result into other apps. Speech Recognition is required too: it powers on-device transcription (and Local mode before you add a key), and that audio stays on your Mac."
+        "text": "Microphone so it can hear you dictate, and Accessibility so it can type the result into other apps. Speech Recognition is required too: it powers on-device transcription (and Local mode before you add a key), and that part runs on your Mac. If Cloud transcription is on with a key, Momo also uploads the recording to that service."
       }
     },
     {
@@ -183,7 +183,7 @@
       "name": "Do I need an API key?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Without a key, Momo works in on-device Local mode (Apple Speech Recognition plus local cleanup). A free Groq key gives better accuracy and unlocks translation: get it at console.groq.com and paste it into Settings (or set GROQ_API_KEY in ~/.zshrc). Groq's free tier is generous for daily dictation."
+        "text": "No. Without a key, Momo works in on-device Local mode (Apple Speech Recognition plus local cleanup). A free Groq key gives better accuracy and unlocks cloud translation: get it at console.groq.com and paste it into Settings (or set GROQ_API_KEY in ~/.zshrc). Groq's free tier is generous for daily dictation."
       }
     },
     {
@@ -191,7 +191,7 @@
       "name": "Is my audio private?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you add a key, it's stored on your Mac. To transcribe and translate with it, your audio and text are sent to the AI service you connect (Groq with your own free key) — never to us, never sold, and we never see what you say. Without a key, Local mode keeps your speech and text on your Mac. Momo can also read the text box you're typing in, only on your Mac and with no AI, for three things: to learn a word you fix right after dictating (it stops when you leave the box or after 3 minutes, never touches password fields, and you can turn it off in Settings → Privacy → \"Learn from my fixes\"), to put a space between one dictation and the next, and for \"Fix wrong keyboard\", which converts the text you select when you tap right Option. These three features do not send the rest of the text box, but your corrected version of what you dictated is saved in History. If you turn on \"Use on-screen text as context\" (off by default), a little text before your cursor goes to your AI service. With a Groq key, \"Momo's notes\" (on by default; you can turn it off in Settings) sends Groq your recent History about every 20 dictations to learn your words and style, and a short profile of you goes with later AI requests. The app sends an anonymous count when it opens or updates (no speech, no text; you can turn it off in Settings). Weather lines are off by default; if you turn them on, Momo uses ipapi.co to find your approximate city from your IP address and Open-Meteo to get the weather. No Electron. Full details: https://nabhak.github.io/Momo-Whisper/privacy.html"
+        "text": "If you add a key, it's stored on your Mac. To transcribe and translate with it, your audio and text are sent to the AI service you connect (Groq with your own free key) — never to us and never sold. We don't see what you say unless you write it in feedback. Without a key, Local mode keeps your speech and text on your Mac. Momo can also read the text box you're typing in, only on your Mac and with no AI, for three things: to learn a word you fix right after dictating (it stops when you leave the box or after 3 minutes, skips password fields, and you can turn it off in Settings → Privacy → \"Learn from my fixes\"), to put a space between one dictation and the next, and for \"Fix wrong keyboard\", which converts the text you select when you tap right Option. These three features do not send the rest of the text box, but your corrected version of what you dictated is saved in History. If you turn on \"Use on-screen text as context\" (off by default), a little text before your cursor goes to your AI service. With a Groq key, \"Momo's notes\" (on by default; you can turn it off in Settings) sends Groq your recent History about every 20 dictations to learn your words and style, and a short profile of you goes with later AI requests. The app sends an anonymous count when it opens or updates (no speech, no text; you can turn it off in Settings). Weather lines are off by default; if you turn them on, Momo uses ipapi.co to find your approximate city from your IP address and Open-Meteo to get the weather. No Electron. Full details: https://nabhak.github.io/Momo-Whisper/privacy.html"
       }
     },
     {
@@ -199,7 +199,7 @@
       "name": "Can my AI see what I dictate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only if you connect it yourself via MCP. It reads Momo's history on your Mac and goes only to the AI you chose — never to us."
+        "text": "Only if you connect it yourself via MCP. It reads Momo's history on your Mac, and what it reads goes to the AI you chose, not to us."
       }
     },
     {
@@ -231,7 +231,7 @@
       "name": "How is it different from Superwhisper or Wispr Flow?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They're all Mac dictation apps. Momo Whisper is a small, free one focused on translation: speak in one language and type another, highlight-to-translate in any app, and tones for Thai and English. It runs on your own free Groq key."
+        "text": "They're all Mac dictation apps. Momo Whisper is a small, free one focused on translation: speak in one language and type another, highlight-to-translate in any app, and tones for Thai and English. It works with your own free Groq key, or on your Mac without one."
       }
     }
   ]
@@ -1823,24 +1823,24 @@ html.js .rv.in { opacity: 1; transform: none; }
       <div class="feat rv">
         <span class="feat-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8.5 4h7M8.5 20h7"/></svg></span>
         <h3>Types Anywhere</h3>
-        <p>Auto-pastes into any app, and keeps your clipboard safe.</p>
+        <p>Auto-pastes into any app, then puts your copied text back.</p>
       </div>
       <div class="feat rv rv-d1">
         <span class="feat-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6l7-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></span>
         <h3>Light &amp; Private</h3>
-        <p>Pure Swift, no Electron. Your key stays on your Mac.</p>
+        <p>Pure Swift, no Electron. Your key is saved on your Mac.</p>
       </div>
       <div class="feat rv">
         <span class="feat-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v4"/></svg></span>
         <h3>Your AI teaches Momo your words</h3>
-        <p>Claude, Cursor or any MCP app fixes words Momo mishears. You approve. <a href="install.html#mcp">How to connect →</a></p>
-        <div class="tag-row" aria-label="Tags"><span class="chip">MCP</span><span class="chip">Local only</span></div>
+        <p>Claude, Cursor or any MCP app fixes words Momo mishears. Momo tells it to get your OK first. <a href="install.html#mcp">How to connect →</a></p>
+        <div class="tag-row" aria-label="Tags"><span class="chip">MCP</span><span class="chip">Runs on your Mac</span></div>
       </div>
       <div class="feat rv rv-d1">
         <span class="feat-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
         <h3>Knows what's on your screen</h3>
         <p>Reads text near your cursor to spell names and terms right.</p>
-        <div class="tag-row" aria-label="Tags"><span class="chip">Optional</span><span class="chip">On-device</span></div>
+        <div class="tag-row" aria-label="Tags"><span class="chip">Optional</span><span class="chip">Off by default</span></div>
       </div>
     </div>
   </section>
@@ -1905,9 +1905,9 @@ html.js .rv.in { opacity: 1; transform: none; }
       <div class="split-copy rv">
         <p class="eyebrow">Connect your AI · MCP</p>
         <h2 class="h-section">Your AI teaches Momo your&nbsp;words.</h2>
-        <p class="lead">Connect your AI via MCP. It reads your history and fixes the words Momo keeps mishearing. You just approve.</p>
-        <p class="copy">Works with Claude Desktop (one click) and any MCP app — Claude Code, Cursor, Codex, Gemini CLI. Everything it adds shows as “Added by your AI” in Momo's dictionary, one click to remove. Runs on your Mac only.</p>
-        <div class="tag-row" aria-label="Tags"><span class="chip">MCP</span><span class="chip">Local only</span></div>
+        <p class="lead">Connect your AI via MCP. It reads your history and fixes the words Momo keeps mishearing. Momo tells it to get your OK first.</p>
+        <p class="copy">Works with Claude Desktop (one click) and any MCP app — Claude Code, Cursor, Codex, Gemini CLI. Everything it adds shows as “Added by your AI” in Momo's dictionary, one click to remove. It runs on your Mac; what your AI reads goes to that AI's provider, like any chat.</p>
+        <div class="tag-row" aria-label="Tags"><span class="chip">MCP</span><span class="chip">Runs on your Mac</span></div>
         <a class="btn btn-secondary more-btn" href="install.html#mcp">How to connect <span aria-hidden="true">→</span></a>
       </div>
       <div class="split-media mcp-media rv rv-d1" aria-hidden="true">
@@ -1999,7 +1999,7 @@ html.js .rv.in { opacity: 1; transform: none; }
           <div class="faq-a" id="faq-a-3">
             <div class="faq-a-inner"><div class="faq-a-body">
               <p><strong>Microphone</strong> so it can hear you dictate, and <strong>Accessibility</strong> so it can type the result into other apps.</p>
-              <p><strong>Speech Recognition</strong> is required too: it powers on-device transcription (and Local mode before you add a key), and that audio stays on your Mac.</p>
+              <p><strong>Speech Recognition</strong> is required too: it powers on-device transcription (and Local mode before you add a key), and that part runs on your Mac. If Cloud transcription is on with a key, Momo also uploads the recording to that service.</p>
             </div></div>
           </div>
         </div>
@@ -2011,7 +2011,7 @@ html.js .rv.in { opacity: 1; transform: none; }
           </button>
           <div class="faq-a" id="faq-a-4">
             <div class="faq-a-inner"><div class="faq-a-body">
-              <p>No. Without a key, Momo works in on-device Local mode (Apple Speech Recognition plus local cleanup). A free Groq key gives better accuracy and unlocks translation: get it at <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> and paste it into Settings (or set <code>GROQ_API_KEY</code> in <code>~/.zshrc</code>). Groq's free tier is generous for daily dictation.</p>
+              <p>No. Without a key, Momo works in on-device Local mode (Apple Speech Recognition plus local cleanup). A free Groq key gives better accuracy and unlocks cloud translation: get it at <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> and paste it into Settings (or set <code>GROQ_API_KEY</code> in <code>~/.zshrc</code>). Groq's free tier is generous for daily dictation.</p>
             </div></div>
           </div>
         </div>
@@ -2023,7 +2023,7 @@ html.js .rv.in { opacity: 1; transform: none; }
           </button>
           <div class="faq-a" id="faq-a-5">
             <div class="faq-a-inner"><div class="faq-a-body">
-              <p>If you add a key, it's stored on your Mac. To transcribe and translate with it, your audio and text are sent to the AI service you connect (Groq with your own free key) — never to us, never sold, and we never see what you say. Without a key, Local mode keeps your speech and text on your Mac. Momo can also read the text box you're typing in, only on your Mac and with no AI, for three things: to learn a word you fix right after dictating (it stops when you leave the box or after 3 minutes, never touches password fields, and you can turn it off in Settings → Privacy → "Learn from my fixes"), to put a space between one dictation and the next, and for "Fix wrong keyboard", which converts the text you select when you tap right Option. These three features do not send the rest of the text box, but your corrected version of what you dictated is saved in History. If you turn on "Use on-screen text as context" (off by default), a little text before your cursor goes to your AI service. With a Groq key, "Momo's notes" (on by default; you can turn it off in Settings) sends Groq your recent History about every 20 dictations to learn your words and style, and a short profile of you goes with later AI requests. The app sends an anonymous count when it opens or updates (no speech, no text; you can turn it off in Settings). Weather lines are off by default; if you turn them on, Momo uses ipapi.co to find your approximate city from your IP address and Open-Meteo to get the weather. No Electron. <a href="privacy.html">Read the full privacy page</a>.</p>
+              <p>If you add a key, it's stored on your Mac. To transcribe and translate with it, your audio and text are sent to the AI service you connect (Groq with your own free key) — never to us and never sold. We don't see what you say unless you write it in feedback. Without a key, Local mode keeps your speech and text on your Mac. Momo can also read the text box you're typing in, only on your Mac and with no AI, for three things: to learn a word you fix right after dictating (it stops when you leave the box or after 3 minutes, skips password fields, and you can turn it off in Settings → Privacy → "Learn from my fixes"), to put a space between one dictation and the next, and for "Fix wrong keyboard", which converts the text you select when you tap right Option. These three features do not send the rest of the text box, but your corrected version of what you dictated is saved in History. If you turn on "Use on-screen text as context" (off by default), a little text before your cursor goes to your AI service. With a Groq key, "Momo's notes" (on by default; you can turn it off in Settings) sends Groq your recent History about every 20 dictations to learn your words and style, and a short profile of you goes with later AI requests. The app sends an anonymous count when it opens or updates (no speech, no text; you can turn it off in Settings). Weather lines are off by default; if you turn them on, Momo uses ipapi.co to find your approximate city from your IP address and Open-Meteo to get the weather. No Electron. <a href="privacy.html">Read the full privacy page</a>.</p>
             </div></div>
           </div>
         </div>
@@ -2035,7 +2035,7 @@ html.js .rv.in { opacity: 1; transform: none; }
           </button>
           <div class="faq-a" id="faq-a-10">
             <div class="faq-a-inner"><div class="faq-a-body">
-              <p>Only if you connect it yourself via MCP. It reads Momo's history on your Mac and goes only to the AI you chose — never to us. <a href="install.html#mcp">How to connect your AI</a>.</p>
+              <p>Only if you connect it yourself via MCP. It reads Momo's history on your Mac, and what it reads goes to the AI you chose, not to us. <a href="install.html#mcp">How to connect your AI</a>.</p>
             </div></div>
           </div>
         </div>
@@ -2083,7 +2083,7 @@ html.js .rv.in { opacity: 1; transform: none; }
           </button>
           <div class="faq-a" id="faq-a-9">
             <div class="faq-a-inner"><div class="faq-a-body">
-              <p>They're all Mac dictation apps. Momo Whisper is a small, free one focused on translation: speak in one language and type another, highlight-to-translate in any app, and tones for Thai and English. It runs on your own free Groq key.</p>
+              <p>They're all Mac dictation apps. Momo Whisper is a small, free one focused on translation: speak in one language and type another, highlight-to-translate in any app, and tones for Thai and English. It works with your own free Groq key, or on your Mac without one.</p>
             </div></div>
           </div>
         </div>

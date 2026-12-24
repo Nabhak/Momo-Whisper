@@ -36,7 +36,7 @@ We are not responsible for the availability, accuracy, or behavior of those serv
 Depending on your settings, audio and text you dictate or translate are processed on your Mac or sent
 to the AI service you configured. Your API key, settings, dictionary, and history are stored locally on
 your Mac. The App also makes a few other connections, such as update checks and an anonymous usage count
-you can turn off. The privacy page lists what is sent, who receives it, and how to turn it off:
+you can turn off. The privacy page lists what is sent, who receives it, and what you can turn off:
 https://nabhak.github.io/Momo-Whisper/privacy.html
 
 ## 6. Updates

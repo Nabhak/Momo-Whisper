@@ -9,7 +9,7 @@
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy — Momo Whisper</title>
-<meta name="description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and how to turn each part off.">
+<meta name="description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and what you can turn off.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://nabhak.github.io/Momo-Whisper/privacy.html">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly summary">
@@ -18,11 +18,11 @@
 <meta property="og:url" content="https://nabhak.github.io/Momo-Whisper/privacy.html">
 <meta property="og:site_name" content="Momo Whisper">
 <meta property="og:title" content="Privacy — Momo Whisper">
-<meta property="og:description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and how to turn each part off.">
+<meta property="og:description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and what you can turn off.">
 <meta property="og:image" content="https://nabhak.github.io/Momo-Whisper/og.png?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy — Momo Whisper">
-<meta name="twitter:description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and how to turn each part off.">
+<meta name="twitter:description" content="What Momo Whisper keeps on your Mac, what it sends, who receives it, and what you can turn off.">
 <meta name="twitter:image" content="https://nabhak.github.io/Momo-Whisper/og.png?v=5">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -395,7 +395,7 @@ html.js .rv.in { opacity: 1; transform: none; }
     <div class="container">
       <p class="eyebrow rv">Privacy</p>
       <h1 class="h-section rv">What Momo keeps,<br>and what it sends.</h1>
-      <p class="intro rv rv-d1">Where your voice and text go when you use Momo Whisper, and how to turn each part off. Last updated 23 December 2026.</p>
+      <p class="intro rv rv-d1">Where your voice and text go when you use Momo Whisper, and what you can turn off. Last updated 24 December 2026.</p>
     </div>
   </header>
 
@@ -419,9 +419,9 @@ html.js .rv.in { opacity: 1; transform: none; }
           <ul>
           <li><strong>Your recording</strong>, when Cloud transcription is on and Momo has a key for speech. In longer dictations (from about 7 seconds with ElevenLabs, 12 with Groq), parts can be uploaded while you speak, even if the engine on your Mac then reads the clip. With Cloud transcription off, or no speech key, the audio stays on your Mac.</li>
           <li><strong>Your text</strong>, when AI cleans it up, checks a misheard word, changes its tone or translates it. That includes text you highlight and ask Momo to translate.</li>
-          <li><strong>A few hints</strong> with that text, so names and terms come out right: matching words from your dictionary, words Momo has learned from you, a short profile of you from Momo’s notes, and up to three short lines you dictated in the same app in the last three minutes. Translations can also include up to eight past translations you edited or liked, as style examples.</li>
+          <li><strong>A few hints</strong> with that text, so names and terms come out right: matching words from your dictionary, words Momo has learned from you, a short profile of you from Momo’s notes, and up to three short lines you dictated in the same app in the last three minutes. Translations can also include up to eight past translations you edited or liked, as style examples. A few words from your dictionary, word packs and what Momo has learned can also go with your recording to Groq or an OpenAI-style speech service, as spelling hints.</li>
           <li><strong>Momo’s notes (on by default).</strong> If Momo has a Groq key, about every 20 dictations (sooner if you edit lines) it sends Groq your last 40 History entries from any app, up to 30 of your corrections, matching dictionary words and its current notes about you. Groq sends back a short profile (such as your field, languages, tone and common names) and words Momo is likely to mishear. Momo saves these on your Mac. Turn it off in Settings → “Momo’s notes”.</li>
-          <li><strong>A little on-screen text</strong> near your cursor, only if you turn on “Use on-screen text as context” or “Read apps that hide their text”. Both are off by default. This can include text before your cursor in the box you are typing in, and the window title. It is used only while you dictate, and Momo does not store it. If Momo reads it from a screen image, the image stays on your Mac. Password fields, password managers and banking apps on Momo’s block list are skipped, and you can add more apps.</li>
+          <li><strong>A little on-screen text</strong> near your cursor, only if you turn on “Use on-screen text as context” or “Read apps that hide their text”. Both are off by default. This can include text before your cursor in the box you are typing in, and the window title. It is used only while you dictate, and Momo does not store it. If Momo reads it from a screen image, the image stays on your Mac. Password fields, and many password managers and banking apps on Momo’s block list, are skipped, and you can add more apps.</li>
           <li><strong>Cat lines</strong>, only when you ask AI to write new ones: the style and any direction you type.</li>
           </ul>
           <p>What the service does with it is covered by its own privacy policy and your account with it. It may process your data outside your country.</p>
@@ -434,7 +434,8 @@ html.js .rv.in { opacity: 1; transform: none; }
           <li><strong>Anonymous count (on by default).</strong> When the app opens or updates, it sends that fact and the app version to <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>. No speech, text or name. Turn it off in Settings → Privacy → “Share anonymous usage”.</li>
           <li><strong>Updates.</strong> Momo checks GitHub for a new version each time it opens, and once a day while it stays open, and downloads updates from there. You can turn the automatic check off in Settings.</li>
           <li><strong>Speech and translation models.</strong> These download from GitHub and Hugging Face when you ask. If you already use the local translator, its new version downloads by itself.</li>
-          <li><strong>Groq sign-in.</strong> If you get a key inside Momo, a window opens Groq’s own website, and any sign-in service you pick there.</li>
+          <li><strong>Getting ready to listen.</strong> When you start dictating, Momo may open a connection to your speech or AI service (Groq by default), even without a key. No speech, text or key is sent in that step.</li>
+          <li><strong>Groq sign-in.</strong> If you get a key inside Momo, a window opens Groq’s own website, and any sign-in service you pick there. While that step is open, Momo may read a key you copy.</li>
           <li><strong>Feedback.</strong> Opening the feedback window loads a form from this website, with fonts from Google. When you press Send, your topic and message, your email if you add one, the name of the AI app if it was sent from one, the app version, macOS version and Mac language go through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a> to my email.</li>
           </ul>
           <p>Like any internet connection, each of these services can see your IP address. They may process data outside your country.</p>
@@ -446,7 +447,8 @@ html.js .rv.in { opacity: 1; transform: none; }
           <li><strong>Your files:</strong> history, dictionary, learned words, Momo’s notes about you and AI keys are in a folder called <code>.whisperapp</code> in your home folder. Keys are plain files that only your Mac user account can open. They are not in the macOS Keychain.</li>
           <li><strong>History:</strong> your latest 1,000 dictations and translations. You can delete one line or clear them all. “Clear all” first saves a copy in <code>~/.whisperapp/backup</code>. Delete that copy too if you want the text gone completely. “Clear all” does not remove Momo’s notes, learned words or dropped text.</li>
           <li><strong>Dropped text:</strong> the last five results Momo threw away as likely mistakes, so a wrong drop can be checked.</li>
-          <li><strong>Recordings:</strong> deleted after they are turned into text.</li>
+          <li><strong>Microphone:</strong> Momo records when you start dictating. Once each time it opens, it also switches the microphone on for under half a second to get it ready, and throws that sound away. The microphone test in setup shows your sound level and saves nothing.</li>
+          <li><strong>Recordings:</strong> deleted after they are turned into text. If Momo crashes or you quit it while dictating, one can be left in your Mac’s temporary folder.</li>
           <li><strong>“Learn from my fixes”:</strong> after typing, Momo re-reads that one text box for up to three minutes to see if you corrected a word. It skips password fields. This feature does not send the rest of the text box. Your corrected version of what you dictated is saved in History, so it can be sent to your AI service through Momo’s notes or the hints above. You can turn this off in Settings → Privacy.</li>
           </ul>
           <p>To remove everything, quit Momo, then delete <code>~/.whisperapp</code> and <code>~/Library/Application Support/Momo Whisper</code>, and run <code>defaults delete com.nabhak.momowhisper</code> in Terminal to clear the settings. Also delete <code>~/Library/Caches/com.nabhak.momowhisper</code> and the items starting with <code>com.nabhak.momowhisper</code> in <code>~/Library/HTTPStorages</code>. This also deletes your dictionary and keys, and cannot be undone. If you connected Momo to an AI app, remove it there too.</p>
